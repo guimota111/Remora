@@ -1,0 +1,278 @@
+"""
+Tabelas de códigos para patologia cirúrgica.
+
+Fontes:
+  • ICD-O-3: International Classification of Diseases for Oncology, 3ª ed.
+  • TUSS: Terminologia Unificada em Saúde Suplementar (ANS/Brasil)
+"""
+
+# ──────────────────────────────────────────────────────────────────────
+# ICD-O-3 — Topografia
+# ──────────────────────────────────────────────────────────────────────
+TOPOGRAFIA = [
+    # Lábio
+    {"codigo": "C00.0", "descricao": "Lábio superior externo"},
+    {"codigo": "C00.1", "descricao": "Lábio inferior externo"},
+    {"codigo": "C00.9", "descricao": "Lábio, SAI"},
+    # Cavidade oral
+    {"codigo": "C02.9", "descricao": "Língua, SAI"},
+    {"codigo": "C04.9", "descricao": "Soalho da boca, SAI"},
+    {"codigo": "C06.9", "descricao": "Boca, SAI"},
+    # Orofaringe / Hipofaringe
+    {"codigo": "C09.9", "descricao": "Amígdala, SAI"},
+    {"codigo": "C10.9", "descricao": "Orofaringe, SAI"},
+    {"codigo": "C12.9", "descricao": "Seio piriforme"},
+    {"codigo": "C13.9", "descricao": "Hipofaringe, SAI"},
+    {"codigo": "C14.0", "descricao": "Faringe, SAI"},
+    # Esôfago
+    {"codigo": "C15.0", "descricao": "Esôfago cervical"},
+    {"codigo": "C15.1", "descricao": "Esôfago torácico"},
+    {"codigo": "C15.2", "descricao": "Esôfago abdominal"},
+    {"codigo": "C15.5", "descricao": "Esôfago inferior"},
+    {"codigo": "C15.9", "descricao": "Esôfago, SAI"},
+    # Estômago
+    {"codigo": "C16.0", "descricao": "Cárdia"},
+    {"codigo": "C16.1", "descricao": "Fundo gástrico"},
+    {"codigo": "C16.2", "descricao": "Corpo do estômago"},
+    {"codigo": "C16.3", "descricao": "Antro pilórico"},
+    {"codigo": "C16.4", "descricao": "Piloro"},
+    {"codigo": "C16.5", "descricao": "Curvatura menor do estômago, SAI"},
+    {"codigo": "C16.6", "descricao": "Curvatura maior do estômago, SAI"},
+    {"codigo": "C16.9", "descricao": "Estômago, SAI"},
+    # Intestino delgado
+    {"codigo": "C17.0", "descricao": "Duodeno"},
+    {"codigo": "C17.1", "descricao": "Jejuno"},
+    {"codigo": "C17.2", "descricao": "Íleo"},
+    {"codigo": "C17.9", "descricao": "Intestino delgado, SAI"},
+    # Cólon
+    {"codigo": "C18.0", "descricao": "Ceco"},
+    {"codigo": "C18.1", "descricao": "Apêndice"},
+    {"codigo": "C18.2", "descricao": "Cólon ascendente"},
+    {"codigo": "C18.3", "descricao": "Flexura hepática do cólon"},
+    {"codigo": "C18.4", "descricao": "Cólon transverso"},
+    {"codigo": "C18.5", "descricao": "Flexura esplênica do cólon"},
+    {"codigo": "C18.6", "descricao": "Cólon descendente"},
+    {"codigo": "C18.7", "descricao": "Cólon sigmoide"},
+    {"codigo": "C18.9", "descricao": "Cólon, SAI"},
+    {"codigo": "C19.9", "descricao": "Junção retossigmoide"},
+    {"codigo": "C20.9", "descricao": "Reto, SAI"},
+    {"codigo": "C21.0", "descricao": "Ânus, SAI"},
+    {"codigo": "C21.1", "descricao": "Canal anal"},
+    # Fígado / Vesícula / Pâncreas
+    {"codigo": "C22.0", "descricao": "Fígado"},
+    {"codigo": "C22.1", "descricao": "Vias biliares intra-hepáticas"},
+    {"codigo": "C23.9", "descricao": "Vesícula biliar"},
+    {"codigo": "C24.0", "descricao": "Via biliar extra-hepática"},
+    {"codigo": "C24.1", "descricao": "Ampola de Vater"},
+    {"codigo": "C25.0", "descricao": "Cabeça do pâncreas"},
+    {"codigo": "C25.1", "descricao": "Corpo do pâncreas"},
+    {"codigo": "C25.2", "descricao": "Cauda do pâncreas"},
+    {"codigo": "C25.3", "descricao": "Ducto pancreático"},
+    {"codigo": "C25.9", "descricao": "Pâncreas, SAI"},
+    # Nariz / Laringe / Pulmão
+    {"codigo": "C30.0", "descricao": "Cavidade nasal"},
+    {"codigo": "C31.0", "descricao": "Seio maxilar"},
+    {"codigo": "C32.0", "descricao": "Glote"},
+    {"codigo": "C32.1", "descricao": "Supraglote"},
+    {"codigo": "C32.9", "descricao": "Laringe, SAI"},
+    {"codigo": "C34.1", "descricao": "Lobo superior do pulmão"},
+    {"codigo": "C34.2", "descricao": "Lobo médio do pulmão"},
+    {"codigo": "C34.3", "descricao": "Lobo inferior do pulmão"},
+    {"codigo": "C34.9", "descricao": "Pulmão, SAI"},
+    # Osso / Tecido mole
+    {"codigo": "C40.9", "descricao": "Osso de membro, SAI"},
+    {"codigo": "C41.9", "descricao": "Osso, SAI"},
+    {"codigo": "C49.9", "descricao": "Tecido conjuntivo e tecido mole, SAI"},
+    # Pele
+    {"codigo": "C44.0", "descricao": "Pele do lábio"},
+    {"codigo": "C44.3", "descricao": "Pele da face, SAI"},
+    {"codigo": "C44.4", "descricao": "Pele do couro cabeludo e pescoço"},
+    {"codigo": "C44.5", "descricao": "Pele do tronco"},
+    {"codigo": "C44.6", "descricao": "Pele do membro superior e ombro"},
+    {"codigo": "C44.7", "descricao": "Pele do membro inferior e quadril"},
+    {"codigo": "C44.9", "descricao": "Pele, SAI"},
+    # Mama
+    {"codigo": "C50.0", "descricao": "Mamilo"},
+    {"codigo": "C50.1", "descricao": "Porção central da mama"},
+    {"codigo": "C50.2", "descricao": "Quadrante superior interno da mama"},
+    {"codigo": "C50.3", "descricao": "Quadrante inferior interno da mama"},
+    {"codigo": "C50.4", "descricao": "Quadrante superior externo da mama"},
+    {"codigo": "C50.5", "descricao": "Quadrante inferior externo da mama"},
+    {"codigo": "C50.8", "descricao": "Lesão sobreposta da mama"},
+    {"codigo": "C50.9", "descricao": "Mama, SAI"},
+    # Ginecologia
+    {"codigo": "C51.9", "descricao": "Vulva, SAI"},
+    {"codigo": "C52.9", "descricao": "Vagina, SAI"},
+    {"codigo": "C53.0", "descricao": "Ectocérvice"},
+    {"codigo": "C53.1", "descricao": "Endocérvice"},
+    {"codigo": "C53.9", "descricao": "Colo do útero, SAI"},
+    {"codigo": "C54.0", "descricao": "Istmo do útero"},
+    {"codigo": "C54.1", "descricao": "Endométrio"},
+    {"codigo": "C54.2", "descricao": "Miométrio"},
+    {"codigo": "C54.9", "descricao": "Corpo do útero, SAI"},
+    {"codigo": "C55.9", "descricao": "Útero, SAI"},
+    {"codigo": "C56.9", "descricao": "Ovário"},
+    {"codigo": "C57.0", "descricao": "Trompa uterina"},
+    # Masculino
+    {"codigo": "C60.9", "descricao": "Pênis, SAI"},
+    {"codigo": "C61.9", "descricao": "Próstata"},
+    {"codigo": "C62.9", "descricao": "Testículo, SAI"},
+    # Urinário
+    {"codigo": "C64.9", "descricao": "Rim, SAI"},
+    {"codigo": "C65.9", "descricao": "Pelve renal"},
+    {"codigo": "C66.9", "descricao": "Ureter"},
+    {"codigo": "C67.0", "descricao": "Trígono da bexiga"},
+    {"codigo": "C67.1", "descricao": "Cúpula da bexiga"},
+    {"codigo": "C67.2", "descricao": "Parede lateral da bexiga"},
+    {"codigo": "C67.3", "descricao": "Parede anterior da bexiga"},
+    {"codigo": "C67.4", "descricao": "Parede posterior da bexiga"},
+    {"codigo": "C67.9", "descricao": "Bexiga urinária, SAI"},
+    {"codigo": "C68.0", "descricao": "Uretra"},
+    # SNC
+    {"codigo": "C70.0", "descricao": "Meninges cerebrais"},
+    {"codigo": "C71.0", "descricao": "Cérebro, exceto lobos e ventrículos"},
+    {"codigo": "C71.9", "descricao": "Cérebro, SAI"},
+    {"codigo": "C72.0", "descricao": "Medula espinhal"},
+    # Glândulas
+    {"codigo": "C73.9", "descricao": "Glândula tireoide"},
+    {"codigo": "C74.0", "descricao": "Córtex adrenal"},
+    {"codigo": "C74.1", "descricao": "Medula adrenal"},
+    {"codigo": "C74.9", "descricao": "Glândula adrenal, SAI"},
+    # Linfonodos
+    {"codigo": "C77.0", "descricao": "Linfonodos da cabeça, face e pescoço"},
+    {"codigo": "C77.1", "descricao": "Linfonodos intratorácicos"},
+    {"codigo": "C77.2", "descricao": "Linfonodos intra-abdominais"},
+    {"codigo": "C77.3", "descricao": "Linfonodos axilares e do membro superior"},
+    {"codigo": "C77.4", "descricao": "Linfonodos inguinais e do membro inferior"},
+    {"codigo": "C77.5", "descricao": "Linfonodos pélvicos"},
+    {"codigo": "C77.9", "descricao": "Linfonodo, SAI"},
+]
+
+# ──────────────────────────────────────────────────────────────────────
+# ICD-O-3 — Morfologia
+# ──────────────────────────────────────────────────────────────────────
+MORFOLOGIA = [
+    # Carcinomas epiteliais gerais
+    {"codigo": "8010/2", "descricao": "Carcinoma in situ, SAI"},
+    {"codigo": "8010/3", "descricao": "Carcinoma, SAI"},
+    {"codigo": "8020/3", "descricao": "Carcinoma indiferenciado, SAI"},
+    {"codigo": "8041/3", "descricao": "Carcinoma de células pequenas, SAI"},
+    {"codigo": "8046/3", "descricao": "Carcinoma de células não pequenas, SAI"},
+    {"codigo": "8050/2", "descricao": "Carcinoma papilífero in situ, SAI"},
+    {"codigo": "8050/3", "descricao": "Carcinoma papilífero, SAI"},
+    {"codigo": "8070/2", "descricao": "Carcinoma escamoso in situ, SAI"},
+    {"codigo": "8070/3", "descricao": "Carcinoma de células escamosas, SAI"},
+    {"codigo": "8071/3", "descricao": "Carcinoma de células escamosas ceratinizante, SAI"},
+    {"codigo": "8072/3", "descricao": "Carcinoma de células escamosas não ceratinizante, SAI"},
+    {"codigo": "8076/2", "descricao": "Carcinoma escamoso in situ com microinvasão suspeita"},
+    {"codigo": "8083/3", "descricao": "Carcinoma de células escamosas de células basaloides"},
+    {"codigo": "8140/2", "descricao": "Adenocarcinoma in situ, SAI"},
+    {"codigo": "8140/3", "descricao": "Adenocarcinoma, SAI"},
+    {"codigo": "8144/3", "descricao": "Adenocarcinoma tipo intestinal"},
+    {"codigo": "8145/3", "descricao": "Adenocarcinoma tipo difuso"},
+    {"codigo": "8200/3", "descricao": "Carcinoma adenoide cístico"},
+    {"codigo": "8210/3", "descricao": "Adenocarcinoma em pólipo adenomatoso"},
+    {"codigo": "8211/3", "descricao": "Adenocarcinoma tubular"},
+    {"codigo": "8230/3", "descricao": "Carcinoma sólido, SAI"},
+    # Tumores neuroendócrinos
+    {"codigo": "8240/3", "descricao": "Tumor neuroendócrino G1 (Carcinoide, SAI)"},
+    {"codigo": "8249/3", "descricao": "Tumor neuroendócrino G2 (Carcinoide atípico)"},
+    {"codigo": "8246/3", "descricao": "Carcinoma neuroendócrino, SAI"},
+    {"codigo": "8013/3", "descricao": "Carcinoma neuroendócrino de grandes células"},
+    # Adenocarcinomas especiais
+    {"codigo": "8260/3", "descricao": "Adenocarcinoma papilar"},
+    {"codigo": "8262/3", "descricao": "Adenocarcinoma viloso"},
+    {"codigo": "8310/3", "descricao": "Adenocarcinoma de células claras, SAI"},
+    {"codigo": "8312/3", "descricao": "Carcinoma de células renais, SAI"},
+    {"codigo": "8480/3", "descricao": "Adenocarcinoma mucinoso"},
+    {"codigo": "8481/3", "descricao": "Adenocarcinoma produzindo mucina"},
+    {"codigo": "8490/3", "descricao": "Adenocarcinoma com células em anel de sinete"},
+    {"codigo": "8560/3", "descricao": "Carcinoma adenoescamoso"},
+    # Mama
+    {"codigo": "8500/2", "descricao": "Carcinoma ductal in situ (DCIS)"},
+    {"codigo": "8500/3", "descricao": "Carcinoma ductal infiltrante, SAI"},
+    {"codigo": "8501/3", "descricao": "Carcinoma comedoniano, SAI"},
+    {"codigo": "8510/3", "descricao": "Carcinoma medular, SAI"},
+    {"codigo": "8519/2", "descricao": "Neoplasia lobular in situ (LCIS), SAI"},
+    {"codigo": "8520/2", "descricao": "Carcinoma lobular in situ, SAI"},
+    {"codigo": "8520/3", "descricao": "Carcinoma lobular, SAI"},
+    {"codigo": "8521/3", "descricao": "Carcinoma lobular infiltrante"},
+    {"codigo": "8522/3", "descricao": "Carcinoma ductolobular infiltrante"},
+    {"codigo": "8540/3", "descricao": "Doença de Paget da mama"},
+    # Tireoide
+    {"codigo": "8260/3", "descricao": "Adenocarcinoma papilar — tireoide"},
+    {"codigo": "8330/3", "descricao": "Adenocarcinoma folicular, SAI — tireoide"},
+    {"codigo": "8345/3", "descricao": "Carcinoma medular de tireoide"},
+    {"codigo": "8020/3", "descricao": "Carcinoma anaplásico da tireoide"},
+    # Fígado / Biliar
+    {"codigo": "8170/3", "descricao": "Hepatocarcinoma, SAI"},
+    {"codigo": "8160/3", "descricao": "Colangiocarcinoma"},
+    # Mesotélio
+    {"codigo": "9050/3", "descricao": "Mesotelioma maligno, SAI"},
+    {"codigo": "9052/3", "descricao": "Mesotelioma maligno, tipo epitelioide"},
+    {"codigo": "9051/3", "descricao": "Mesotelioma maligno, tipo sarcomatoide"},
+    # Tumores mesenquimais
+    {"codigo": "8800/3", "descricao": "Sarcoma, SAI"},
+    {"codigo": "8810/3", "descricao": "Fibrossarcoma, SAI"},
+    {"codigo": "8830/3", "descricao": "Fibrohistiocitoma maligno, SAI"},
+    {"codigo": "8850/3", "descricao": "Lipossarcoma, SAI"},
+    {"codigo": "8890/3", "descricao": "Leiomiossarcoma, SAI"},
+    {"codigo": "8900/3", "descricao": "Rabdomiossarcoma, SAI"},
+    {"codigo": "9120/3", "descricao": "Hemangioendotelioma maligno, SAI"},
+    {"codigo": "9140/3", "descricao": "Sarcoma de Kaposi"},
+    {"codigo": "9180/3", "descricao": "Osteossarcoma, SAI"},
+    {"codigo": "9220/3", "descricao": "Condrossarcoma, SAI"},
+    {"codigo": "9364/3", "descricao": "Sarcoma de Ewing, SAI"},
+    # Tumores germinativos
+    {"codigo": "9060/3", "descricao": "Disgerminoma"},
+    {"codigo": "9070/3", "descricao": "Tumor embrionário, SAI"},
+    {"codigo": "9080/3", "descricao": "Teratoma imaturo, SAI"},
+    {"codigo": "9100/3", "descricao": "Coriocarcinoma, SAI"},
+    # SNC
+    {"codigo": "9380/3", "descricao": "Glioma, SAI"},
+    {"codigo": "9400/3", "descricao": "Astrocitoma, SAI"},
+    {"codigo": "9401/3", "descricao": "Astrocitoma anaplásico"},
+    {"codigo": "9440/3", "descricao": "Glioblastoma, SAI"},
+    {"codigo": "9500/3", "descricao": "Neuroblastoma, SAI"},
+    # Linfomas
+    {"codigo": "9590/3", "descricao": "Linfoma maligno, SAI"},
+    {"codigo": "9650/3", "descricao": "Linfoma de Hodgkin, SAI"},
+    {"codigo": "9651/3", "descricao": "Linfoma de Hodgkin com esclerose nodular, SAI"},
+    {"codigo": "9663/3", "descricao": "Linfoma de Hodgkin com celularidade mista, SAI"},
+    {"codigo": "9680/3", "descricao": "Linfoma difuso de grandes células B, SAI"},
+    {"codigo": "9690/3", "descricao": "Linfoma folicular, SAI"},
+    {"codigo": "9700/3", "descricao": "Linfoma de células T de zona marginal extranodal (MALT)"},
+    {"codigo": "9732/3", "descricao": "Mieloma de plasmócitos"},
+    {"codigo": "9800/3", "descricao": "Leucemia, SAI"},
+]
+
+# ──────────────────────────────────────────────────────────────────────
+# TUSS / CBHPM — Procedimentos de Anatomia Patológica
+# ──────────────────────────────────────────────────────────────────────
+PROCEDIMENTOS = [
+    {"codigo": "40301048", "descricao": "Exame citopatológico (citologia)"},
+    {"codigo": "40301056", "descricao": "Exame anátomopatológico – peça cirúrgica ou biópsia (pequena)"},
+    {"codigo": "40301064", "descricao": "Exame anátomopatológico – peça cirúrgica com fragmentos múltiplos"},
+    {"codigo": "40301072", "descricao": "Exame anátomopatológico – fragmentos de biópsia (endoscópica ou agulha)"},
+    {"codigo": "40301080", "descricao": "Exame anátomopatológico – peça cirúrgica única de grande porte"},
+    {"codigo": "40301099", "descricao": "Exame anátomopatológico – múltiplas peças cirúrgicas"},
+    {"codigo": "40304017", "descricao": "Imuno-histoquímica – painel de 1 a 5 marcadores"},
+    {"codigo": "40304025", "descricao": "Imuno-histoquímica – painel de 6 a 10 marcadores"},
+    {"codigo": "40304033", "descricao": "Imuno-histoquímica – painel acima de 10 marcadores"},
+    {"codigo": "40304041", "descricao": "Imuno-histoquímica – marcador isolado (adicional)"},
+    {"codigo": "40305012", "descricao": "Hibridização in situ (ISH) – HER2, EBER, HPV, ALK, etc."},
+    {"codigo": "40305020", "descricao": "FISH – rearranjo gênico (por sonda)"},
+    {"codigo": "40305039", "descricao": "PCR qualitativo em tecido fixado (FFPE)"},
+    {"codigo": "40305047", "descricao": "Sequenciamento de nova geração (NGS) – painel oncológico"},
+    {"codigo": "40305055", "descricao": "Análise de microssatélites (MSI/MMR por IHQ)"},
+    {"codigo": "40306019", "descricao": "Corte por congelação (exame intraoperatório)"},
+    {"codigo": "40306027", "descricao": "Biópsia de medula óssea – trefina"},
+    {"codigo": "40306035", "descricao": "Biópsia de medula óssea – aspirado/citologia"},
+    {"codigo": "40302040", "descricao": "Citologia cervicovaginal convencional (Papanicolaou)"},
+    {"codigo": "40302059", "descricao": "Citologia em base líquida"},
+    {"codigo": "40302067", "descricao": "Teste HPV DNA (captura híbrida ou PCR)"},
+    {"codigo": "40302075", "descricao": "Citologia de líquidos cavitários (pleural, peritoneal, LCR)"},
+    {"codigo": "40302083", "descricao": "Citologia de escarro / lavado broncoalveolar"},
+    {"codigo": "40302091", "descricao": "Punção aspirativa de tireoide (PAAF) – análise citopatológica"},
+    {"codigo": "40302105", "descricao": "Punção aspirativa por agulha fina – outros órgãos"},
+]
